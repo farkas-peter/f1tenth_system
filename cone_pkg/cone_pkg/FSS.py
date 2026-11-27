@@ -18,7 +18,7 @@ class RealSenseNode(Node):
     def __init__(self):
         super().__init__('realsense_node')
         #Parameters
-        self.width = 640
+        self.width = 848
         self.height = 480
         self.clip_dist = 3.0
         self.zmax = 0.2
@@ -33,7 +33,7 @@ class RealSenseNode(Node):
         self.max_planes = 3
 
         #FGM parameters
-        self.fov_deg = 87.0
+        self.fov_deg = 88.0
         self.bin_deg = 0.5
         self.margin = 0.1
         self.min_lookahead = 1.0
@@ -112,7 +112,7 @@ class RealSenseNode(Node):
         points_xyz = self.depth2PointCloud(depth_frame)
 
         #Additional fltering for performance
-        points_xyz = self.random_subsample(points_xyz, 20000)
+        points_xyz = self.random_subsample(points_xyz, 10000)
 
         #RANSAC segmentation
         _, points_xyz = self.RANSAC_segmentation(points_xyz)
@@ -165,9 +165,9 @@ class RealSenseNode(Node):
         return pointsxyz
 
     def image_pub(self, color_image):
-        scaled_image = cv2.resize(color_image, (480, 240), interpolation=cv2.INTER_AREA)
-        #gray_scaled_image = cv2.cvtColor(scaled_image, cv2.COLOR_BGR2GRAY)
-        self.image_publish.publish(self.bridge.cv2_to_imgmsg(scaled_image, encoding="bgr8"))
+        scaled_image = cv2.resize(color_image, (424, 240), interpolation=cv2.INTER_AREA)
+        gray_scaled_image = cv2.cvtColor(scaled_image, cv2.COLOR_BGR2GRAY)
+        self.image_publish.publish(self.bridge.cv2_to_imgmsg(gray_scaled_image, encoding="mono8"))
 
     def pointcloud_pub(self, points):
         header = Header()
